@@ -37,3 +37,6 @@ Thresholds are examples; derive expected minimums from actual design specificati
 
 ## v1.3 reference fidelity
 Before Technical Verifier, lock the exact input source file (dimensions + SHA256) and inventory mandatory object features. Technical Verifier checks alpha integrity and native Canva layers; visual reviewer additionally checks completeness and nonduplication against the original. Use a temporary Canva move/edit transaction and discard it. Publish status only after all required layers and event facts pass; incomplete object reconstruction remains QA_FAILED.
+
+## v1.4 — Dual exposed-scene verification
+Before assembly consult `diagnoses/README.md`. For every repaired overlap require (a) isolated object preview, (b) backing-only preview, (c) recomposed comparison with original, (d) independent move/hide test and visual inspection of revealed region if Canva supports it. Fail any unintended white gap, blurred stain, duplicate source residue or conspicuous texture seam. Keep structural move read-back and visual moved-render inspection as different results. If the technical validator passes but the visual gate fails, repair the exact mask or background region and repeat both gates. Record evidence and any hidden-content reconstruction.

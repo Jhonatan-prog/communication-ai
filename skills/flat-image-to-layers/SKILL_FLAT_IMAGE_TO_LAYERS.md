@@ -62,3 +62,13 @@ After exporting isolated assets, invoke `agents/technical-verifier.md` and `work
 - **Exact vs editable is a trade-off:** with only a flattened image, invisible overlapping pixels cannot be recovered perfectly. Never claim pixel-perfect reproduction when hidden pixels or fonts were approximated.
 - **Mechanical pass ≠ visual pass:** machine transparency tests may pass while cutouts retain foreign scenery. Final Quality Reviewer must fail object isolation if any unrelated pixels remain, even when Canva reports separate image layers.
 - **Canva proof:** open the structured Canva design, confirm text/shapes and image layers, then modify one date and move one decorative object in an unsaved transaction; verify both; discard changes unless user approved saving the edit.
+
+## v1.4 — Reconstruct the hidden scene, not a blurred placeholder
+Consult `diagnoses/README.md` and linked known issues before reconstruction.
+1. Inventory overlaps and map intended foreground silhouettes and natural paper/background areas; never confuse original negative space with an artificial hole.
+2. Preserve all visible source pixels inside each intended object. Use refined tracing/matting rather than threshold erosion that removes bright veins, petals or internal texture. Preserve complete visible leaf boundaries; document genuinely hidden parts separately.
+3. Create an independent, complete backing scene. Remove foreground residue and fill only missing areas within the intended backing silhouette with plausible high-detail local imagery. Use context-specific source texture transfer or localized generative inpainting (trees for tree canopy, architecture for buildings, etc.); preserve lighting, scale, texture and sharpness. Never fill gaps with a broad Gaussian blur, smears or arbitrary solid color.
+4. Inspect the standalone backing and foreground masks on diagnostic backgrounds. Compare original and recomposed layouts. Check for unnatural cream/white voids, duplicated leaves/birds, repeated donor patterns and visible seams.
+5. Move/hide the affected subjects independently in a temporary Canva transaction and inspect revealed area in a rendered preview; read-back coordinates prove structural movement only, not background appearance. Discard test changes. When preview inspection is unavailable, record UNVERIFIED rather than claiming visual pass.
+6. Iterate only affected components and log diagnosis, likely cause, repair, evidence and residual issues. Preserve original composition and distinguish synthesized hidden pixels from exact source pixels. Final QA requires both complete cutouts and clean revealed backing.
+

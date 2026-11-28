@@ -33,3 +33,11 @@ Alpha tests are necessary but not sufficient: a non-transparent unrelated leaf i
 - [ ] Date text changed independently and test transaction discarded.
 - [ ] Source-vs-export side-by-side checked at original pixels, not only an overall thumbnail.
 - [ ] Any masked scenery residue or partially reconstructed botanical detail blocks final QA_PASSED even when PNG alpha tests pass.
+
+## v1.4 — La Barquereña leaf and bird defect regression
+- [ ] Exact source leaf interior/veins and visible edges retained; no erosion-created holes.
+- [ ] Backing without bird/leaf reveals sharp context-matched trees, no blur, smear, duplicate subject or artificial white patch.
+- [ ] Original intentional cream negative spaces preserved; no newly created gaps inside photo/subject.
+- [ ] Backing-only render and source/recomposition comparison inspected.
+- [ ] Bird and repaired leaf independently moved/hidden in temporary Canva transaction, rendered revealed region reviewed, changes discarded.
+- [ ] Structural read-back distinguished from visual preview; no final pass if visual checks are unverified or visible seams/texture repetitions remain.

@@ -32,3 +32,6 @@ Read the Technical Verifier JSON findings for each cutout and structured Canva d
 - For botanical elements, check isolated tips, stems, no scenery patch and no duplication in scene backing when moving.
 - Independently compare the Canva draft to the uploaded original at full dimensions.
 - Keep TECHNICAL_PASSED separate from QA_PASSED. A faded/blurred original element or a leftover green wedge counts as QA_FAILED until corrected.
+
+## v1.4 — Revealed-background regression gate
+Load the relevant `diagnoses/` case. Compare each affected foreground mask against its exact source at 100% and 200%, including intact interiors, tips, overlap geometry and natural negative space. Review the background with affected layers moved or hidden, not merely a read-back of their positions. Reject artificial white gaps inside an intended photo/subject, blurred stains, repeated or mismatched textures, visible seams, and leftover duplicate objects. Require local exposed-background evidence and, when supported, inspect an actual temporary Canva move/hide render. If the render cannot be inspected, distinguish structural editability verified from visual move-test unverified. Re-run technical and visual checks after targeted repair; no final QA_PASSED on unverified required checks.
