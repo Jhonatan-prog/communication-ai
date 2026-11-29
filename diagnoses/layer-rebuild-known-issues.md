@@ -5,3 +5,5 @@
 - Hidden pixels cannot be recovered exactly from flat artwork: label source-derived versus synthesized content.
 - Structural editability is not visual validity: require actual visual checks as well as independent editable elements. 
 - Repair only affected mask/backing, rerun QA, keep other approved content unchanged.
+
+- Text overflow after import: font substitution, text metrics or reflow may change bounds; validate actual page/frame containment and rendered typography before approval.

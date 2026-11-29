@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from verify_text_bounds import check_text_bounds
 
 
 def verify(data, expectations):
@@ -19,7 +20,7 @@ def verify(data, expectations):
     images = [e for e in elements if any(p.get('fill', {}).get('media') for p in e.get('paths', []))]
     joined = '\n'.join(''.join(r.get('characters', '') for r in e.get('textRegions', [])) for e in native_text)
     counts = {'pages': len(pages), 'native_text': len(native_text), 'native_shapes': len(native_shapes), 'image_layers': len(images)}
-    findings = []
+    findings = check_text_bounds(pages, expectations)
     for field in ['native_text', 'native_shapes', 'image_layers']:
         if counts[field] < expectations.get('minimum', {}).get(field, 0):
             findings.append(f'{field}_below_expected')
@@ -32,7 +33,7 @@ def verify(data, expectations):
         findings.append('possible_flattened_poster')
     return {'status': 'FAIL' if findings else 'TECHNICAL_PASSED', 'findings': findings,
             'counts': counts, 'requires_visual_review': True,
-            'limitations': ['Does not prove object isolation or successful independent move/hide without a separate controlled Canva edit test.']}
+            'limitations': ['Does not prove object isolation or successful independent move/hide without a separate controlled Canva edit test. Reported text geometry does not establish rendered glyph fit, font fidelity or line wrapping; inspect the actual editor render.']}
 
 
 def main():

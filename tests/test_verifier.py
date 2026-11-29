@@ -57,8 +57,8 @@ class TestCutout(unittest.TestCase):
 
 class TestCanva(unittest.TestCase):
     def test_structured_layers(self):
-        payload = {'design_content': {'pages': [{'isEditable': True, 'elements': [
-            {'type': 'text', 'textRegions': [{'characters': 'La Barquereña'}]},
+        payload = {'design_content': {'pages': [{'isEditable': True, 'dimensions': {'width': 400, 'height': 600}, 'elements': [
+            {'type': 'text', 'left': 10, 'top': 10, 'width': 250, 'height': 40, 'textRegions': [{'characters': 'La Barquereña'}]},
             {'type': 'shape', 'paths': [{'fill': {'color': '#fff'}}]},
             {'type': 'shape', 'paths': [{'fill': {'media': {'type': 'image'}}}]}
         ]}]}}

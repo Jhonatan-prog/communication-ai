@@ -40,3 +40,10 @@ Before Technical Verifier, lock the exact input source file (dimensions + SHA256
 
 ## v1.4 — Dual exposed-scene verification
 Before assembly consult `diagnoses/README.md`. For every repaired overlap require (a) isolated object preview, (b) backing-only preview, (c) recomposed comparison with original, (d) independent move/hide test and visual inspection of revealed region if Canva supports it. Fail any unintended white gap, blurred stain, duplicate source residue or conspicuous texture seam. Keep structural move read-back and visual moved-render inspection as different results. If the technical validator passes but the visual gate fails, repair the exact mask or background region and repeat both gates. Record evidence and any hidden-content reconstruction.
+
+## Generic text-fit verification (creation, import, revision)
+Technical gate: run `tools/verify_canva.py` with actual structured editor data; it calls the text geometry checker. Supply intended frame bounds from the specification in the expectation JSON, for example:
+```json
+{"text_frames":{"PAGE-ELEMENT":{"left":24,"top":24,"width":352,"height":100}}}
+```
+Coordinates must be the usable content rectangle after padding. Page containment is checked even without a frame mapping. Grouped/rotated or unavailable geometry needs separate verified handling; the automated check fails closed. Visual gate: examine actual editor render for clipped glyphs, unexpected wrapping, substitution, alignment, collision and readable sizing. Repair only affected text and rerun both checks. No final pass from bounding boxes alone.

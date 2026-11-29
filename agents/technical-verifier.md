@@ -21,3 +21,6 @@ A deterministic verification role; it is **not a separate LLM**. Invoke scripts 
 - `UNVERIFIED`: cannot obtain structured Canva data or assets; do not invent a passing result.
 
 Do not change an existing shared Canva design, post/send material, or claim a saved external result without explicit authorization and tool confirmation.
+
+## Generic text geometry verification
+The existing Canva validator invokes `tools/verify_text_bounds.py` after import. All top-level native text must have valid geometry inside actual page dimensions. For text with designated frames, supply `text_frames` keyed by full locator ID and inset frame rectangles (left, top, width, height in page pixels). Missing expected elements, invalid geometry, out-of-bounds boxes or unsupported group/rotation checks block the automated pass. These are structural checks, not rendered typography checks. Send findings to Quality Reviewer; inspect actual render separately. Run on demand during artifact production, not via GitHub Actions.
